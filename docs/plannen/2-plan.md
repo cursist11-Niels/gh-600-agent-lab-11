@@ -12,14 +12,16 @@ Geef voor elke declaratie in de opbouw aan of de teamleider of manager het uitei
 
 ## Stappen
 1. Voeg eerst in `test/vergoeding.test.js` de onderstaande gerichte tests toe en controleer met `node --test test/vergoeding.test.js` dat ze falen doordat `opbouw.goedkeuring` ontbreekt.
-2. Exporteer in `src/vergoeding/tarieven.js` een constante `GOEDKEURINGSDREMPEL` met waarde 250.
-3. Importeer de constante in `src/vergoeding/bereken.js`. Bereken in beide resultaatpaden `uitTeKeren` eenmaal, na toepassing van de bestaande maxima en afronding. Voeg aan beide `opbouw`-objecten `goedkeuring` toe: `manager` als `uitTeKeren > GOEDKEURINGSDREMPEL`, anders `teamleider`. Gebruik voor beide paden dezelfde vergelijking en behoud de bestaande velden en validatie.
+2. Exporteer in `src/vergoeding/tarieven.js` een constante `GOEDKEURING_DREMPEL` met waarde 250.
+3. Importeer de constante in `src/vergoeding/bereken.js`. Bereken in beide resultaatpaden `uitTeKeren` eenmaal, na toepassing van de bestaande maxima en afronding. Voeg aan beide `opbouw`-objecten `goedkeuring` toe: `manager` als `uitTeKeren > GOEDKEURING_DREMPEL`, anders `teamleider`. Gebruik voor beide paden dezelfde vergelijking en behoud de bestaande velden en validatie.
 4. Controleer de gerichte tests en voer daarna `npm run check` uit voor lint en de volledige testsuite. Vermeld in de implementatie-PR wat en waarom is gewijzigd, de uitvoer van `npm run check` en de risico's.
 
 ## Tests
 - Ov van €250,00 levert €250,00 en `teamleider`; ov van €250,01 levert €250,01 en `manager`.
 - Een hotelnota van €300 levert €250, `afgetopt: true` en `teamleider`.
+- Een opleiding van €1.000 levert €1.000 en `manager`.
 - Een kilometerdeclaratie van 1 km levert €0 en `teamleider`; 151 km levert €34,50 en `teamleider`, met behoud van de bestaande kilometeropbouw.
+- Een kilometerdeclaratie van 200 km levert 150 vergoede kilometers, €34,50 en `teamleider`.
 - Ov van €250,004 rondt af naar €250,00 en geeft `teamleider`; ov van €250,006 rondt af naar €250,01 en geeft `manager`. Zo wordt getest dat het geretourneerde bedrag de doorslag geeft.
 - Bestaande tests blijven ongewijzigd slagen.
 
